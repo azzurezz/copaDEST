@@ -2,3 +2,4 @@ resultados*.json
 *.tmp
 __pycache__/
 *.pyc
+
