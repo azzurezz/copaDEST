@@ -2,9 +2,29 @@
 
 Sistema local de transmissão para uma TV, com uma tela separada para a organização. Inclui os 30 jogos do cronograma oficial (Bisca prioritária, duas mesas, três chaves por modalidade). Não precisa de internet, conta, hospedagem ou bibliotecas Python adicionais.
 
-## 1. Iniciar no Ubuntu (recomendado)
+## 1. Como iniciar
 
-1. Extraia **todo** o ZIP para uma pasta, por exemplo `placar_tv`. Não execute os arquivos de dentro do ZIP.
+### No Windows
+
+1. Extraia **todo** o ZIP para uma pasta, por exemplo `copaDEST` (clique com o botão direito > **Extrair tudo…**). Não execute os arquivos de dentro do ZIP.
+2. Certifique-se de ter o **Python 3** instalado (recomendado 3.9 ou superior). Caso não tenha, instale por [python.org/downloads](https://www.python.org/downloads/) marcando a opção **Add python.exe to PATH** durante a instalação (ou pela Microsoft Store).
+3. Inicie o servidor de uma das duas formas:
+   - **Atalho:** dê um duplo clique em `iniciar_windows.bat`.
+   - **Terminal:** abra a pasta no Explorador de Arquivos, clique com o botão direito em um espaço vazio e selecione **Abrir no Terminal** (ou digite `cmd` na barra de endereço e pressione Enter). Depois execute:
+
+     ```bat
+     py -3 app.py
+     ```
+
+     *(Se `py` não for reconhecido, use `python app.py`.)*
+
+4. Se o **Firewall do Windows** exibir um aviso, clique em **Permitir acesso** caso pretenda abrir a tela da TV em outro aparelho na mesma rede.
+5. O terminal mostrará três links. Copie e abra o link **CONTROLE** no Chrome, Edge ou Firefox. Ele inclui uma chave privada de edição, que muda a cada inicialização. Não compartilhe esse link com o público.
+6. Mantenha a janela do terminal aberta durante todo o evento. Para encerrar, pressione `Ctrl+C` ou feche o terminal.
+
+### No Ubuntu / Linux
+
+1. Extraia **todo** o ZIP para uma pasta, por exemplo `copaDEST`. Não execute os arquivos de dentro do ZIP.
 2. Abra essa pasta no gerenciador de arquivos. Clique com o botão direito em um espaço vazio e selecione **Abrir no terminal**.
 3. Execute:
 
@@ -12,16 +32,16 @@ Sistema local de transmissão para uma TV, com uma tela separada para a organiza
    python3 app.py
    ```
 
-   Se precisar instalar Python 3, use `sudo apt install python3` (instalação exige internet). Python 3.9 ou superior é recomendado.
+   Se precisar instalar Python 3, use `sudo apt install python3` (instalação exige internet). Python 3.9 ou superior é recomendado. Alternativa: execute `bash iniciar.sh`.
 4. O terminal mostrará três links. Abra o link **CONTROLE** no Chrome, Chromium ou Firefox. Ele inclui uma chave privada de edição, que muda a cada inicialização. Não compartilhe esse link com o público.
-5. Mantenha o terminal aberto durante todo o evento. Para encerrar, pressione Ctrl+C.
-
-Alternativa: execute `bash iniciar.sh`. No Windows, com Python 3 já instalado, clique duas vezes em `iniciar_windows.bat` ou execute `py -3 app.py` no terminal.
+5. Mantenha o terminal aberto durante todo o evento. Para encerrar, pressione `Ctrl+C`.
 
 ## 2. Conectar a TV por HDMI
 
 1. Conecte o cabo HDMI ao notebook e à TV; selecione a entrada HDMI correspondente no controle remoto.
-2. No Ubuntu, abra **Configurações > Monitores**. Selecione a opção de telas unidas/estendidas (não espelhadas), confirme e mantenha o notebook como monitor principal. Use a resolução nativa da TV, normalmente 1920 × 1080, em orientação horizontal.
+2. Configure o modo de tela estendida (não espelhada) mantendo o notebook como monitor principal e usando a resolução nativa da TV (normalmente 1920 × 1080, em orientação horizontal):
+   - **Windows:** pressione `Win + P` e selecione **Estender** (ajustes adicionais em **Configurações > Sistema > Tela**).
+   - **Ubuntu:** abra **Configurações > Monitores**, selecione telas unidas/estendidas e confirme.
 3. Na página de controle, clique em **Abrir tela da TV**. Caso abra uma aba, arraste-a para fora do navegador para criar uma janela independente.
 4. Arraste essa janela para a TV. Clique em **Tela cheia** (ou use F11 no navegador). Selecione 100% de zoom (Ctrl+0). Se necessário, desative overscan na TV (opções como Ajustar à tela/Just Scan).
 5. Volte ao notebook, sem fechar a janela da TV, para lançar os resultados. Desative a suspensão automática e o bloqueio de tela durante o evento; conecte o notebook à tomada.
